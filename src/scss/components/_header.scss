@@ -1,0 +1,87 @@
+@use "../variables" as *;
+@use "../responsive" as *;
+
+// ========================================
+// Header
+// ========================================
+
+.header {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  padding: 25px 0;
+  z-index: 2;
+
+  @include mq(sp) {
+    padding: vw(16) vw(20);
+  }
+
+  &__inner {
+    max-width: 1386px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+
+    @include mq(sp) {
+      padding: 0;
+    }
+  }
+
+  &__contact-btn {
+    display: block;
+    background-color: #000;
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    width: 176px;
+    text-align: center;
+    padding: 14px 0;
+    border-radius: 40px;
+    transition:
+      box-shadow 0.35s ease,
+      transform 0.35s ease;
+
+    @include mq(sp) {
+      background-color: transparent;
+      width: auto;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    &:hover {
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+      transform: translateY(-2px);
+
+      @include mq(sp) {
+        box-shadow: none;
+      }
+    }
+
+    &__icon {
+      display: none;
+
+      @include mq(sp) {
+        display: block;
+        width: vw(47);
+      }
+    }
+
+    &__text {
+      @include mq(sp) {
+        display: none;
+      }
+    }
+  }
+
+  &__logo {
+    @include mq(sp) {
+      width: vw(146);
+    }
+  }
+}

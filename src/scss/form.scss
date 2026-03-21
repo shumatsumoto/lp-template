@@ -1,0 +1,604 @@
+@use "responsive-form" as *;
+@use "reset";
+
+// ========================================
+//   Form Variables
+// ========================================
+$primary: #7a9090;
+$gray: #ced7d7;
+$gray-light: #ebefec;
+$gray-dark: #898f9c;
+$white: #fff;
+$black: #000;
+$error: #c0392b;
+$font-ja: "Noto Sans JP", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+$font-en: "Georgia Pro", Georgia, "Times New Roman", serif;
+
+// ========================================
+//   Base
+// ========================================
+body {
+  font-family: $font-ja;
+  background-color: $white;
+  color: $black;
+  line-height: 1.8;
+  font-size: vw(28);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  @include mq(md) {
+    font-size: 16px;
+  }
+}
+
+// ========================================
+//   Header
+// ========================================
+.form-header {
+  border-bottom: 1px solid $gray;
+
+  &__inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: vw(32) vw(40);
+
+    @include mq(md) {
+      padding: 20px 40px;
+    }
+  }
+
+  &__logo {
+    display: inline-block;
+
+    img {
+      height: auto;
+      width: vw(280);
+
+      @include mq(md) {
+        width: 180px;
+      }
+    }
+  }
+}
+
+// ========================================
+//   Main
+// ========================================
+.form-main {
+  flex: 1;
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+  padding: vw(80) vw(40) vw(160);
+
+  @include mq(md) {
+    padding: 64px 40px 120px;
+  }
+}
+
+// ========================================
+//   Step Indicator
+// ========================================
+.form-steps {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  margin-bottom: vw(80);
+  max-width: 50%;
+  margin-left: auto;
+  margin-right: auto;
+
+  @include mq(md) {
+    margin-bottom: 56px;
+    max-width: 320px;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: vw(12);
+
+    @include mq(md) {
+      gap: 8px;
+    }
+
+    &.is-entering {
+      animation: form-scale-in 0.45s ease both;
+    }
+  }
+
+  &__num {
+    width: vw(64);
+    height: vw(64);
+    border-radius: 50%;
+    border: 2px solid $gray;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: vw(24);
+    color: $gray-dark;
+    background-color: $white;
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      color 0.3s ease;
+    font-family: $font-en;
+
+    @include mq(md) {
+      width: 44px;
+      height: 44px;
+      font-size: 15px;
+    }
+
+    .form-steps__item--active & {
+      background-color: $gray-dark;
+      border-color: $gray-dark;
+      color: $white;
+    }
+
+    .form-steps__item--done & {
+      background-color: $gray;
+      border-color: $gray;
+      color: $white;
+    }
+  }
+
+  &__label {
+    font-size: vw(22);
+    color: $gray-dark;
+    letter-spacing: 0.05em;
+    line-height: 1;
+
+    @include mq(md) {
+      font-size: 12px;
+    }
+
+    .form-steps__item--active & {
+      color: $gray-dark;
+      font-weight: 700;
+    }
+
+    .form-steps__item--done & {
+      color: $gray;
+    }
+  }
+
+  &__line {
+    flex: 1;
+    height: 1px;
+    background-color: $gray;
+    margin: 0 vw(12);
+    margin-top: vw(32);
+
+    @include mq(md) {
+      margin: 0 12px;
+      margin-top: 22px;
+    }
+  }
+}
+
+// ========================================
+//   Enter animations
+// ========================================
+@keyframes form-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes form-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// ========================================
+//   Section
+// ========================================
+.form-section {
+  &--hidden {
+    display: none;
+  }
+
+  &__title {
+    font-family: $font-en;
+    font-size: vw(56);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    margin-bottom: vw(28);
+    text-align: center;
+
+    @include mq(md) {
+      font-size: 52px;
+      margin-bottom: 20px;
+    }
+  }
+
+  &__desc {
+    font-size: vw(26);
+    color: $black;
+    margin-bottom: vw(64);
+    line-height: 1.9;
+    text-align: center;
+
+    @include mq(md) {
+      font-size: 16px;
+      margin-bottom: 40px;
+    }
+  }
+}
+
+// ========================================
+//   Required badge
+// ========================================
+.form-required {
+  display: inline-block;
+  background-color: $gray-dark;
+  color: $white;
+  font-size: vw(19);
+  padding: vw(4) vw(12);
+  border-radius: 2px;
+  margin-left: vw(8);
+  vertical-align: middle;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+
+  @include mq(md) {
+    font-size: 11px;
+    padding: 2px 8px;
+    margin-left: 6px;
+  }
+}
+
+.form-required-note {
+  display: block;
+  margin-top: vw(12);
+  font-size: vw(22);
+
+  @include mq(md) {
+    margin-top: 8px;
+    font-size: 13px;
+  }
+}
+
+// ========================================
+//   Form Fields
+// ========================================
+.form-field {
+  margin-bottom: vw(56);
+
+  @include mq(md) {
+    margin-bottom: 36px;
+  }
+}
+
+.form-label {
+  display: flex;
+  align-items: center;
+  font-size: vw(28);
+  font-weight: 700;
+  margin-bottom: vw(16);
+  line-height: 1.4;
+
+  @include mq(md) {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  border: 1px solid #8fa8a8;
+  border-radius: 4px;
+  padding: vw(24) vw(28);
+  font-size: vw(28);
+  font-family: $font-ja;
+  background-color: $white;
+  color: $black;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  @include mq(md) {
+    padding: 14px 16px;
+    font-size: 16px;
+  }
+
+  &::placeholder {
+    color: #9aacac;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $gray;
+    box-shadow: 0 0 0 3px rgba(206, 215, 215, 0.5);
+  }
+
+  &.is-error {
+    border-color: $error;
+    box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.1);
+  }
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: vw(300);
+  line-height: 1.8;
+
+  @include mq(md) {
+    min-height: 180px;
+  }
+}
+
+// Select wrapper (custom arrow)
+.form-select-wrapper {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: vw(28);
+    top: 50%;
+    transform: translateY(-50%);
+    width: vw(20);
+    height: vw(12);
+    background-color: $gray-dark;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    pointer-events: none;
+
+    @include mq(md) {
+      right: 16px;
+      width: 12px;
+      height: 7px;
+    }
+  }
+}
+
+.form-select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  padding-right: vw(72);
+
+  @include mq(md) {
+    padding-right: 44px;
+  }
+}
+
+// Error message
+.form-error {
+  display: block;
+  color: $error;
+  font-size: vw(22);
+  margin-top: vw(10);
+
+  @include mq(md) {
+    font-size: 12px;
+    margin-top: 6px;
+  }
+}
+
+// ========================================
+//   Buttons
+// ========================================
+.form-actions {
+  margin-top: vw(80);
+  display: flex;
+  justify-content: center;
+
+  @include mq(md) {
+    margin-top: 56px;
+  }
+
+  &--confirm {
+    gap: vw(24);
+
+    @include mq(md) {
+      gap: 16px;
+    }
+  }
+}
+
+.form-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: vw(32) vw(96);
+  font-size: vw(28);
+  font-family: $font-ja;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    box-shadow 0.35s ease,
+    transform 0.35s ease,
+    opacity 0.35s ease;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+
+  @include mq(md) {
+    padding: 18px 64px;
+    font-size: 16px;
+  }
+
+  &--primary {
+    background-color: $black;
+    color: $white;
+
+    &:hover {
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+      transform: translateY(-2px);
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+
+      &:hover {
+        box-shadow: none;
+        transform: none;
+      }
+    }
+  }
+
+  &--secondary {
+    background-color: $white;
+    color: $gray-dark;
+    border: 1px solid $gray;
+
+    &:hover {
+      background-color: $gray-light;
+    }
+  }
+}
+
+// ========================================
+//   Confirmation list
+// ========================================
+.form-confirm-list {
+  border-top: 1px solid $gray;
+  margin-bottom: vw(8);
+
+  @include mq(md) {
+    margin-bottom: 4px;
+  }
+}
+
+.form-confirm-item {
+  display: grid;
+  grid-template-columns: vw(220) 1fr;
+  border-bottom: 1px solid $gray;
+
+  @include mq(md) {
+    grid-template-columns: 160px 1fr;
+  }
+}
+
+.form-confirm-label {
+  background-color: $gray-light;
+  padding: vw(28) vw(24);
+  font-size: vw(24);
+  font-weight: 700;
+
+  @include mq(md) {
+    padding: 20px 16px;
+    font-size: 15px;
+  }
+}
+
+.form-confirm-value {
+  padding: vw(28) vw(24);
+  font-size: vw(26);
+  white-space: pre-wrap;
+  word-break: break-word;
+
+  @include mq(md) {
+    padding: 20px 16px;
+    font-size: 16px;
+  }
+}
+
+// ========================================
+//   Complete screen
+// ========================================
+.form-complete {
+  text-align: center;
+  padding: vw(80) 0 vw(40);
+
+  @include mq(md) {
+    padding: 64px 0 32px;
+  }
+
+  &__icon {
+    width: vw(112);
+    height: vw(112);
+    border-radius: 50%;
+    background-color: $gray;
+    color: $black;
+    font-size: vw(52);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto vw(40);
+
+    @include mq(md) {
+      width: 72px;
+      height: 72px;
+      font-size: 32px;
+      margin-bottom: 28px;
+    }
+  }
+
+  &__title {
+    font-family: $font-en;
+    font-size: vw(52);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    margin-bottom: vw(32);
+
+    @include mq(md) {
+      font-size: 52px;
+      margin-bottom: 24px;
+    }
+  }
+
+  &__text {
+    font-size: vw(26);
+    color: $gray-dark;
+    line-height: 2;
+    margin-bottom: vw(72);
+
+    @include mq(md) {
+      font-size: 16px;
+      margin-bottom: 56px;
+    }
+  }
+}
+
+// ========================================
+//   Footer
+// ========================================
+//   Animation triggers
+// ========================================
+.is-entering {
+  animation: form-fade-up 0.65s ease both;
+}
+
+.form-steps__item.is-entering {
+  animation: form-scale-in 0.5s ease both;
+}
+
+// ========================================
+.form-footer {
+  background-color: $gray-dark;
+  padding: vw(40);
+  text-align: center;
+
+  @include mq(md) {
+    padding: 50px 40px;
+  }
+
+  &__copy {
+    font-size: vw(22);
+    color: $white;
+
+    @include mq(md) {
+      font-size: 12px;
+    }
+  }
+}

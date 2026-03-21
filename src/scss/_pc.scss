@@ -1,0 +1,33 @@
+@use "responsive" as *;
+
+// Components
+@use "components";
+
+/* ========================================
+   PC / Desktop Styles (min-width: 1024px)
+======================================== */
+
+body,
+html {
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+@media (min-width: 1024px) {
+  /* Typography - Desktop */
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  h3 {
+    font-size: 1.75rem;
+  }
+
+  .main {
+    padding-bottom: 220px;
+  }
+}

@@ -1,0 +1,81 @@
+@use "../variables" as *;
+@use "../responsive" as *;
+
+// ========================================
+// Contact Section
+// ========================================
+
+.contact {
+  .section {
+    &__inner {
+      width: 1046px;
+      text-align: center;
+
+      @include mq(sp) {
+        width: 100%;
+        padding: 0 vw(20);
+      }
+    }
+
+    &__title {
+      color: $color-white;
+    }
+  }
+
+  &__box {
+    background-color: #6b8080;
+    border-radius: 30px;
+    padding: 80px 100px 100px;
+    background-image: url("/images/contact-bg.svg");
+    background-position: right 20px bottom;
+    background-repeat: no-repeat;
+    transition: background-color 1.8s ease;
+
+    @include mq(sp) {
+      padding: vw(60) vw(20);
+      background-position: center bottom vw(150);
+      background-size: vw(190);
+      border-radius: 20px;
+    }
+
+    &.is-visible {
+      background-color: $color-gray;
+    }
+  }
+
+  &__text {
+    margin-top: 30px;
+
+    @include mq(sp) {
+      margin-top: vw(20);
+    }
+  }
+
+  &__btn {
+    display: block;
+    background-color: #000;
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    width: 332px;
+    text-align: center;
+    padding: 25px 0;
+    border-radius: 40px;
+    margin: 30px auto 0;
+    transition:
+      box-shadow 0.35s ease,
+      transform 0.35s ease;
+
+    @include mq(sp) {
+      width: 100%;
+      font-size: vw(14);
+      margin: vw(210) auto 0;
+      padding: vw(20) 0;
+    }
+
+    &:hover {
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+      transform: translateY(-2px);
+    }
+  }
+}

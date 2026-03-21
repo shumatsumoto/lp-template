@@ -1,0 +1,151 @@
+@use "../variables" as *;
+@use "../responsive" as *;
+
+// ========================================
+// Vision Section
+// ========================================
+
+.vision {
+  padding: 115px 0 220px;
+
+  @include mq(sp) {
+    padding: vw(115) 0 vw(230);
+  }
+
+  .section {
+    &__inner {
+      position: relative;
+      width: 1046px;
+      z-index: 2;
+
+      @include mq(sp) {
+        width: 100%;
+        padding: vw(30) vw(20) 0;
+      }
+
+      &::before {
+        z-index: -1;
+        content: "";
+        position: absolute;
+        top: 51%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(1);
+        transform-origin: 50% 50%;
+        width: 2277px;
+        height: 882px;
+        background-color: $color-gray-light;
+        border-radius: 50%;
+        transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+
+        @include mq(sp) {
+          width: vw(913);
+          height: vw(770);
+        }
+      }
+
+      &.is-visible::before {
+        transform: translate(-50%, -50%) scale(1.05);
+      }
+    }
+
+    &__title {
+      color: $color-gray;
+      margin-bottom: 75px;
+
+      @include mq(sp) {
+        margin-bottom: vw(40);
+      }
+    }
+  }
+
+  &__image {
+    position: absolute;
+
+    img {
+      position: relative;
+      z-index: 1;
+      border-radius: 50%;
+    }
+
+    &--middle {
+      right: -263px;
+      bottom: -380px;
+
+      @include mq(sp) {
+        right: vw(-50);
+        bottom: vw(-200);
+      }
+
+      img {
+        @include mq(sp) {
+          width: vw(189);
+        }
+      }
+    }
+
+    &--small {
+      left: -249px;
+      top: -64px;
+
+      @include mq(sp) {
+        left: vw(-20);
+        top: vw(-70);
+      }
+
+      img {
+        @include mq(sp) {
+          width: vw(120);
+        }
+      }
+    }
+  }
+
+  &__circle {
+    position: absolute;
+    border-radius: 50%;
+    background-color: #fff;
+    z-index: 0;
+
+    &--middle {
+      width: 100%;
+      height: 100%;
+      top: 20px;
+      left: -20px;
+
+      @include mq(sp) {
+        top: vw(8);
+        left: vw(-8);
+      }
+    }
+
+    &--small {
+      width: 100%;
+      height: 100%;
+      top: -15px;
+      left: 15px;
+
+      @include mq(sp) {
+        top: vw(-6);
+        left: vw(6);
+      }
+    }
+  }
+
+  &__text {
+    text-align: center;
+    line-height: 1.94;
+
+    @include mq(sp) {
+      text-align: left;
+      line-height: 1.67;
+    }
+
+    p {
+      letter-spacing: 0.035em;
+    }
+
+    p:not(:first-of-type) {
+      margin-top: 25px;
+    }
+  }
+}

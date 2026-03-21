@@ -1,0 +1,14 @@
+@use "responsive" as *;
+
+// Components
+@use "components";
+
+/* ========================================
+   SP / Mobile First Base Styles
+======================================== */
+
+@include mq(sp) {
+  p {
+    font-size: vw(14);
+  }
+}

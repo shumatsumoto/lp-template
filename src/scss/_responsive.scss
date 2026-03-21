@@ -1,0 +1,69 @@
+@use "sass:math";
+@use "sass:map";
+
+//ブレイクポイントの値
+$breakpoints: (
+  xs: 320,
+  sp: 375,
+  md: 768,
+  lg: 1024,
+  xl: 1440,
+);
+
+//メディアクエリー（デスクトップファースト：max-width）
+$mediaqueries: (
+  sp: "screen and (max-width: #{map.get($breakpoints,'md') - 1}px)",
+  // 767px以下（SP）
+  tab: "screen and (max-width: #{map.get($breakpoints,'lg') - 1}px)",
+  // 1023px以下（タブレット）
+  md: "screen and (max-width: #{map.get($breakpoints,'lg') - 1}px)",
+  // 1023px以下（タブレット以下）※古いコードとの互換性用
+  pc: "screen and (min-width: #{map.get($breakpoints,'md')}px)",
+  // 768px以上（PC）※formなどモバイルファースト用
+  lg: "screen and (min-width: #{map.get($breakpoints,'lg')}px)",
+  // 1024px以上（デスクトップ）
+  xl: "screen and (min-width: #{map.get($breakpoints,'xl')}px)", // 1440px以上（大画面）
+);
+
+// ブレイクポイントの設定
+@mixin mq($mediaquery: sp) {
+  @media #{map.get($mediaqueries, $mediaquery)} {
+    @content;
+  }
+}
+
+// SPデザイン（375px基準）のpx値をvwに変換する関数
+@function vw($px) {
+  @return math.div($px, 375) * 100vw;
+}
+
+// px値をremに変換する関数（PC用：16pxベース）
+@function rem($px, $base: 16) {
+  @return math.div($px, $base) * 1rem;
+}
+
+// px値をremに変換する関数（SP用：14pxベース）
+@function rem-sp($px) {
+  @return math.div($px, 14) * 1rem;
+}
+
+// デザインデータ（375px基準）のpx値をvwに変換し、さらに14pxベースのremに変換する関数
+@function rem-sp-from-design($px) {
+  $vw: math.div($px, 375) * 100vw;
+  // 1rem = 14px相当としてvwをremに換算
+  @return math.div($vw, 14) * 1rem;
+}
+
+// PC表示のみ（767px以下で非表示）
+.only-pc {
+  @include mq(sp) {
+    display: none !important;
+  }
+}
+
+// SP表示のみ（768px以上で非表示）
+.only-sp {
+  @include mq(lg) {
+    display: none !important;
+  }
+}

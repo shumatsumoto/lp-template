@@ -1,0 +1,14 @@
+@use "responsive" as *;
+
+// Components
+@use "components";
+
+/* ========================================
+   Tablet Styles (min-width: 768px)
+======================================== */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .main {
+    padding-bottom: 120px;
+  }
+}

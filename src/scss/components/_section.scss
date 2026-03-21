@@ -1,0 +1,30 @@
+@use "../variables" as *;
+@use "../responsive" as *;
+
+// ========================================
+// Section 共通スタイル
+// ========================================
+
+.section {
+  &__inner {
+    margin: 0 auto;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    @media screen and (min-width: 768px) and (max-width: 1280px) {
+      padding: 0 40px;
+    }
+  }
+
+  &__title {
+    font-size: 70px;
+    font-weight: normal;
+    font-family: $font-en;
+    text-align: center;
+    letter-spacing: 0.05em;
+
+    @include mq(sp) {
+      font-size: vw(40);
+    }
+  }
+}
