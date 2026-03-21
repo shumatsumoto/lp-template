@@ -1,15 +1,3 @@
 import { defineConfig } from 'vite'
-import { resolve } from 'path'
 
-export default defineConfig({
-  build: {
-    rollupOptions: {
-      input: {
-        main: resolve(__dirname, 'index.html'),
-        form: resolve(__dirname, 'form.html'),
-        'form-fmailer': resolve(__dirname, 'form-fmailer.html'),
-        'form-fmailer-complete': resolve(__dirname, 'form-fmailer-complete.html'),
-      },
-    },
-  },
-})
+export default defineConfig({})
